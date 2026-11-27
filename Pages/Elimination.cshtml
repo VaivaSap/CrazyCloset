@@ -20,7 +20,7 @@
 <h2 style="color: white; margin: 20px 0 10px 0; cursor: pointer;" onclick="toggleList()">Decluttering in progress...</h2>
 
 <ul id="eliminationList" style="display:none">
-	@foreach (var item in Model.EliminationLogs)
+	@foreach (var item in Model.EliminationLogs.OrderByDescending(x => x.EliminationDate))
 	{
 		<li>@item.ItemName / @item.EliminationDate</li>
 	}

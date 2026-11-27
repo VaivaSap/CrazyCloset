@@ -48,7 +48,6 @@ namespace CrazyCloset.Pages
                 {
                     ScheduledEliminationDate = DateOnly.FromDateTime(DateTime.Today.AddDays(7)), 
                     IsActive = true
-                   // WinsSpent = 0
                 });
             }
             else
