@@ -35,6 +35,8 @@ function showImages() {
 	const currentItem2 = items[(startIndex + 1) % items.length];
 	const currentItem3 = items[(startIndex + 2) % items.length];
 
+	const logs = currentItem.UseLogs ?? [];
+	
 	document.getElementById('carouselImage1').src = "/items/" + currentItem.FilePath;
 	document.getElementById('carouselImage2').src = "/items/" + currentItem2.FilePath;
 	document.getElementById('carouselImage3').src = "/items/" + currentItem3.FilePath;
@@ -48,11 +50,20 @@ function showImages() {
 	document.getElementById('carouselImage1').onmouseenter = (e) => showTooltip(e, currentItem.Name);
 	document.getElementById('carouselImage1').onmouseleave = hideTooltip;
 
+	document.getElementById('excm1').onmouseenter = (e) => showDaysTooltip(e, getTooltipText(currentItem));
+	document.getElementById('excm1').onmouseleave = hideDaysTooltip; 
+
 	document.getElementById('carouselImage2').onmouseenter = (e) => showTooltip(e, currentItem2.Name);
 	document.getElementById('carouselImage2').onmouseleave = hideTooltip;
 
+	document.getElementById('excm2').onmouseenter = (e) => showDaysTooltip(e, getTooltipText(currentItem2));
+	document.getElementById('excm2').onmouseleave = hideDaysTooltip; 
+
 	document.getElementById('carouselImage3').onmouseenter = (e) => showTooltip(e, currentItem3.Name);
 	document.getElementById('carouselImage3').onmouseleave = hideTooltip;
+
+	document.getElementById('excm3').onmouseenter = (e) => showDaysTooltip(e, getTooltipText(currentItem3));
+	document.getElementById('excm3').onmouseleave = hideDaysTooltip; 
 
 	// check-in also in the carousel
 	document.getElementById('checkInBtn1').onclick = (e) => { e.stopPropagation(); document.getElementById('checkInId').value = currentItem.Id; document.getElementById('checkInForm').submit(); };
@@ -169,6 +180,30 @@ function showTooltip(event, name) {
 	tooltip.style.top = event.pageY + 10 + 'px';
 }
 
+function showDaysTooltip(event, name) {
+	const tooltip = document.getElementById('daysToolTip');
+	tooltip.textContent = name;
+	tooltip.style.display = 'block';
+	tooltip.style.left = event.pageX + 10 + 'px';
+	tooltip.style.top = event.pageY + 10 + 'px';
+}
+
 function hideTooltip() {
 	document.getElementById('carouselToolTip').style.display = 'none';
+}
+
+function hideDaysTooltip() {
+    document.getElementById('daysToolTip').style.display = 'none';
+}
+
+function getTooltipText(item) {
+	const logs = item.UseLogs ?? [];
+
+	if (logs.length === 0) {
+		return `${item.Name}: never used`;
+	}
+
+	const lastDate = new Date(logs[logs.length - 1].UsedDate);
+	const daysAgo = Math.floor((new Date() - lastDate) / (1000 * 60 * 60 * 24));
+	return `Last used ${daysAgo} day(s) ago`;
 }
