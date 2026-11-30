@@ -12,6 +12,19 @@ function previewEditImage(event) {
 
 let startIndex = Math.floor(Math.random() * items.length);
 
+function notUsedTooLong(item) {
+	console.log(item.Name, item.UseLogs);
+	const logs = item.UseLogs || [];
+
+	if (logs.length === 0) return true; 
+
+	const lastDate = new Date(logs[logs.length - 1].UsedDate);
+	const limit = new Date();
+	limit.setMonth(limit.getMonth() - 6);
+
+	return lastDate < limit;
+}
+
 function showImages() {
 	if (items.length === 0) {
 		document.getElementById('carouselImage1').style.display = 'none';
@@ -25,7 +38,6 @@ function showImages() {
 	document.getElementById('carouselImage1').src = "/items/" + currentItem.FilePath;
 	document.getElementById('carouselImage2').src = "/items/" + currentItem2.FilePath;
 	document.getElementById('carouselImage3').src = "/items/" + currentItem3.FilePath;
-
 
 	// gettingthe editing form
 	document.getElementById('carouselImage1').onclick = () => openItemEditPopup(currentItem);
@@ -46,6 +58,10 @@ function showImages() {
 	document.getElementById('checkInBtn1').onclick = (e) => { e.stopPropagation(); document.getElementById('checkInId').value = currentItem.Id; document.getElementById('checkInForm').submit(); };
 	document.getElementById('checkInBtn2').onclick = (e) => { e.stopPropagation(); document.getElementById('checkInId').value = currentItem2.Id; document.getElementById('checkInForm').submit(); };
 	document.getElementById('checkInBtn3').onclick = (e) => { e.stopPropagation(); document.getElementById('checkInId').value = currentItem3.Id; document.getElementById('checkInForm').submit(); };
+
+	document.getElementById('excm1').style.display = notUsedTooLong(currentItem) ? 'flex' : 'none';
+	document.getElementById('excm2').style.display = notUsedTooLong(currentItem2) ? 'flex' : 'none';
+	document.getElementById('excm3').style.display = notUsedTooLong(currentItem3) ? 'flex' : 'none';
 }
 
 document.addEventListener('DOMContentLoaded', showImages);

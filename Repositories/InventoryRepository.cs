@@ -15,7 +15,9 @@ namespace CrazyCloset.Repositories
 
         public async Task<List<ClothesItem>> GetAllClothesAsync()
         {
-            return await _context.ClothesItems.ToListAsync();
+            return await _context.ClothesItems
+                .Include(i => i.UseLogs.OrderBy(l => l.UsedDate))
+                .ToListAsync();
         }
 
         public async Task<List<CategoryDto>> GetItemsByCategoryAsync()
