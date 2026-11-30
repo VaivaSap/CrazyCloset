@@ -4,7 +4,6 @@
 	ViewData["Title"] = "Summary";
 }
 
-
 <div>
 	<h1>Closet Summary:</h1>
 	@foreach(var category in Model.CategoryCounts)
@@ -13,6 +12,8 @@
 		<p>Count: @category.Count</p>
 	}
 </div>
+
+<p className="total" style="color: whitesmoke">Total: @Model.Items.Count </p>
 
 <div id="gridToolTip" style="position: absolute; display: none; background: #CABA9C; border: 1px solid #ccc; padding: 10px; border-radius: 2px; pointer-events: none; z-index: 2000;"></div> 
 <div id="categoryPopup" style="display: none;">
@@ -23,7 +24,6 @@
 <form id="checkInForm" method="post" asp-page-handler="CheckIn">
 	<input type="hidden" id="checkInId" name="id" />
 </form>
-
 
 <div id="forDisplayAndEdit">
 	<div id="forDisplayAndEditOverlay">
@@ -90,11 +90,6 @@
 		</div>
 	</div>
 </div>
-
-@* <script>
-	const items = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Items));
-</script>
-<script src="~/js/summary.js"></script>  *@
 
 <script>
 	const items = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Items));
