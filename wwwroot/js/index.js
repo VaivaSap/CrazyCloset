@@ -13,7 +13,6 @@ function previewEditImage(event) {
 let startIndex = Math.floor(Math.random() * items.length);
 
 function notUsedTooLong(item) {
-	console.log(item.Name, item.UseLogs);
 	const logs = item.UseLogs || [];
 
 	if (logs.length === 0) return true; 
@@ -50,6 +49,9 @@ function showImages() {
 		mark.onmouseleave = hideTooltip;
 
 		checkInBtn.onclick = (e) => { e.stopPropagation(); document.getElementById('checkInId').value = item.Id; document.getElementById('checkInForm').submit(); };
+
+		const heart = document.getElementById(`heart${number}`);
+		heart.style.display = isFavourite(item) ? 'block' : 'none';
 	}
 }
 document.addEventListener('DOMContentLoaded', showImages);
@@ -171,4 +173,14 @@ function getTooltipText(item) {
 	const lastDate = new Date(logs[logs.length - 1].UsedDate);
 	const daysAgo = Math.floor((new Date() - lastDate) / (1000 * 60 * 60 * 24));
 	return `Last used ${daysAgo} day(s) ago`;
+}
+
+function isFavourite(item) {
+	const limit = new Date;
+	limit.setDate(limit.getDate() - 60); 
+
+	const logs = item.UseLogs || [];
+
+	const recent = logs.filter(l => new Date(l.UsedDate) >= limit);
+	return recent.length >= 10;
 }
