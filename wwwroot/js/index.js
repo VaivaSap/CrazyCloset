@@ -31,48 +31,26 @@ function showImages() {
 		return;
 	}
 
-	const currentItem = items[startIndex % items.length];
-	const currentItem2 = items[(startIndex + 1) % items.length];
-	const currentItem3 = items[(startIndex + 2) % items.length];
+	for (let i = 0; i < 3; i++) {
+		const item = items[(startIndex + i) % items.length];
+		const number = i + 1;
 
-	const logs = currentItem.UseLogs ?? [];
-	
-	document.getElementById('carouselImage1').src = "/items/" + currentItem.FilePath;
-	document.getElementById('carouselImage2').src = "/items/" + currentItem2.FilePath;
-	document.getElementById('carouselImage3').src = "/items/" + currentItem3.FilePath;
-
-	// gettingthe editing form
-	document.getElementById('carouselImage1').onclick = () => openItemEditPopup(currentItem);
-	document.getElementById('carouselImage2').onclick = () => openItemEditPopup(currentItem2);
-	document.getElementById('carouselImage3').onclick = () => openItemEditPopup(currentItem3);
+		const img = document.getElementById(`carouselImage${number}`);
+		const mark = document.getElementById(`excm${number}`);
+		const checkInBtn = document.getElementById(`checkInBtn${number}`);
 
 
-	document.getElementById('carouselImage1').onmouseenter = (e) => showTooltip(e, currentItem.Name);
-	document.getElementById('carouselImage1').onmouseleave = hideTooltip;
+		img.src = "/items/" + item.FilePath;
+		img.onclick = () => openItemEditPopup(item);
+		img.onmouseenter = (e) => showTooltip(e, item.Name);
+		img.onmouseleave = hideTooltip;
 
-	document.getElementById('excm1').onmouseenter = (e) => showDaysTooltip(e, getTooltipText(currentItem));
-	document.getElementById('excm1').onmouseleave = hideDaysTooltip; 
+		mark.style.display = notUsedTooLong(item) ? 'flex' : 'none';
+		mark.onmouseenter = (e) => showDaysTooltip(e, getTooltipText(item));
+		mark.onmouseleave = hideDaysTooltip;
 
-	document.getElementById('carouselImage2').onmouseenter = (e) => showTooltip(e, currentItem2.Name);
-	document.getElementById('carouselImage2').onmouseleave = hideTooltip;
-
-	document.getElementById('excm2').onmouseenter = (e) => showDaysTooltip(e, getTooltipText(currentItem2));
-	document.getElementById('excm2').onmouseleave = hideDaysTooltip; 
-
-	document.getElementById('carouselImage3').onmouseenter = (e) => showTooltip(e, currentItem3.Name);
-	document.getElementById('carouselImage3').onmouseleave = hideTooltip;
-
-	document.getElementById('excm3').onmouseenter = (e) => showDaysTooltip(e, getTooltipText(currentItem3));
-	document.getElementById('excm3').onmouseleave = hideDaysTooltip; 
-
-	// check-in also in the carousel
-	document.getElementById('checkInBtn1').onclick = (e) => { e.stopPropagation(); document.getElementById('checkInId').value = currentItem.Id; document.getElementById('checkInForm').submit(); };
-	document.getElementById('checkInBtn2').onclick = (e) => { e.stopPropagation(); document.getElementById('checkInId').value = currentItem2.Id; document.getElementById('checkInForm').submit(); };
-	document.getElementById('checkInBtn3').onclick = (e) => { e.stopPropagation(); document.getElementById('checkInId').value = currentItem3.Id; document.getElementById('checkInForm').submit(); };
-
-	document.getElementById('excm1').style.display = notUsedTooLong(currentItem) ? 'flex' : 'none';
-	document.getElementById('excm2').style.display = notUsedTooLong(currentItem2) ? 'flex' : 'none';
-	document.getElementById('excm3').style.display = notUsedTooLong(currentItem3) ? 'flex' : 'none';
+		checkInBtn.onclick = (e) => { e.stopPropagation(); document.getElementById('checkInId').value = item.Id; document.getElementById('checkInForm').submit(); };
+	}
 }
 
 document.addEventListener('DOMContentLoaded', showImages);
