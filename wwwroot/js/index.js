@@ -46,13 +46,12 @@ function showImages() {
 		img.onmouseleave = hideTooltip;
 
 		mark.style.display = notUsedTooLong(item) ? 'flex' : 'none';
-		mark.onmouseenter = (e) => showDaysTooltip(e, getTooltipText(item));
-		mark.onmouseleave = hideDaysTooltip;
+		mark.onmouseenter = (e) => showTooltip(e, getTooltipText(item));
+		mark.onmouseleave = hideTooltip;
 
 		checkInBtn.onclick = (e) => { e.stopPropagation(); document.getElementById('checkInId').value = item.Id; document.getElementById('checkInForm').submit(); };
 	}
 }
-
 document.addEventListener('DOMContentLoaded', showImages);
 
 function nextImage() {
@@ -158,20 +157,8 @@ function showTooltip(event, name) {
 	tooltip.style.top = event.pageY + 10 + 'px';
 }
 
-function showDaysTooltip(event, name) {
-	const tooltip = document.getElementById('daysToolTip');
-	tooltip.textContent = name;
-	tooltip.style.display = 'block';
-	tooltip.style.left = event.pageX + 10 + 'px';
-	tooltip.style.top = event.pageY + 10 + 'px';
-}
-
 function hideTooltip() {
 	document.getElementById('carouselToolTip').style.display = 'none';
-}
-
-function hideDaysTooltip() {
-    document.getElementById('daysToolTip').style.display = 'none';
 }
 
 function getTooltipText(item) {
